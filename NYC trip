@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>NYC Girls Trip · March 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#0d0c0a;--cream:#f4efe6;--gold:#c9a84c;--gold-lt:#e8d5a3;
+  --muted:#8a8075;--dim:#6b6560;--card:#181410;--border:rgba(201,168,76,0.15);
+}
+html{background:#0d0c0a;}
+html,body{background:#0d0c0a !important;color:var(--cream);font-family:'DM Sans',Georgia,sans-serif;font-weight:300;max-width:480px;margin:0 auto;min-height:100vh;overscroll-behavior:none;}
+body::before{content:'';position:fixed;inset:0;background:#0d0c0a;z-index:-1;}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;}
+::-webkit-scrollbar{width:0;height:0;}
+
+/* HEADER */
+#header{background:rgba(13,12,10,0.96);backdrop-filter:blur(14px);position:sticky;top:0;z-index:50;border-bottom:1px solid var(–border);}
+#header-top{padding:16px 20px 10px;}
+.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(–gold);margin-bottom:2px;}
+.hero-title{font-size:26px;font-style:italic;font-weight:300;color:var(–cream);line-height:1.1;}
+#nav-tabs{display:flex;border-top:1px solid rgba(201,168,76,0.1);}
+.nav-tab{padding:10px 18px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(–dim);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.nav-tab.active{color:var(–gold);border-bottom-color:var(–gold);}
+
+/* DAY SELECTOR */
+#day-selector{display:flex;gap:8px;padding:16px 20px;overflow-x:auto;}
+.day-btn{flex-shrink:0;padding:8px 14px;border-radius:8px;border:1px solid var(–border);background:rgba(255,255,255,0.02);cursor:pointer;transition:all .2s;text-align:center;}
+.day-btn.active{border-color:var(–gold);background:rgba(201,168,76,0.12);}
+.day-btn .dlabel{font-size:10px;letter-spacing:.18em;color:var(–dim);font-weight:500;margin-bottom:2px;}
+.day-btn.active .dlabel{color:var(–gold);}
+.day-btn .ddate{font-family:‘Cormorant Garamond’,serif;font-size:15px;color:var(–muted);}
+.day-btn.active .ddate{color:var(–cream);}
+
+/* DAY HEADER */
+#day-header{padding:0 20px 18px;}
+.day-title-main{font-size:36px;font-weight:300;line-height:1.05;color:var(–cream);}
+.day-title-main em{font-style:italic;color:var(–gold-lt);}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+.badge{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;border:1px solid;}
+.bc{color:#8ab4d4;border-color:rgba(138,180,212,.3);background:rgba(138,180,212,.1);}
+.bw{color:#f4a261;border-color:rgba(244,162,97,.3);background:rgba(244,162,97,.1);}
+.bk{color:#a8d8a8;border-color:rgba(168,216,168,.3);background:rgba(168,216,168,.1);}
+.bs{color:#c084fc;border-color:rgba(192,132,252,.3);background:rgba(192,132,252,.1);}
+.bsh{color:var(–gold-lt);border-color:rgba(201,168,76,.25);background:rgba(201,168,76,.08);}
+.weather-box{margin-top:14px;background:rgba(244,162,97,0.07);border:1px solid rgba(244,162,97,0.22);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:center;}
+.weather-box .wico{font-size:30px;flex-shrink:0;}
+.weather-box h3{font-family:‘Cormorant Garamond’,serif;font-size:17px;color:#f4a261;margin-bottom:3px;}
+.weather-box p{font-size:12px;color:var(–muted);line-height:1.5;}
+
+/* STOPS */
+#stops-list{padding:0 20px 120px;display:flex;flex-direction:column;gap:4px;}
+.stop-card{background:var(–card);border:1px solid var(–border);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+.stop-card:hover{border-color:rgba(201,168,76,.45);}
+.stop-card.optional{background:transparent;border-style:dashed;}
+.stop-card.done{opacity:.45;}
+.stop-head{display:flex;align-items:center;gap:12px;padding:14px 16px;}
+.stop-ico{width:38px;height:38px;border-radius:9px;background:rgba(201,168,76,.08);border:1px solid var(–border);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.stop-meta{flex:1;min-width:0;}
+.stop-time{display:block;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(–gold);margin-bottom:2px;}
+.stop-time.opt-time{color:var(–dim);}
+.stop-name{font-family:‘Cormorant Garamond’,serif;font-size:18px;color:var(–cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stop-name.done-name{text-decoration:line-through;color:var(–dim);}
+.stop-sub{font-size:11px;color:var(–dim);margin-top:1px;}
+.stop-arrow{font-size:18px;color:var(–gold);transition:transform .3s;flex-shrink:0;line-height:1;}
+.opt-tag{font-size:9px;color:var(–gold);letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(201,168,76,.3);border-radius:4px;padding:2px 6px;margin-right:4px;white-space:nowrap;}
+.stop-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1);}
+.stop-body.open{max-height:600px;}
+.stop-content{padding:4px 16px 18px 66px;}
+.stop-desc{font-size:13px;line-height:1.72;color:#928a80;margin-bottom:12px;}
+.stop-tip{display:flex;gap:8px;background:rgba(201,168,76,.05);border-left:2px solid var(–gold);padding:9px 12px;border-radius:0 6px 6px 0;margin-bottom:12px;}
+.tip-ico{font-size:12px;flex-shrink:0;margin-top:1px;}
+.stop-tip p{font-size:12px;color:var(–gold-lt);line-height:1.55;}
+.stop-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.btn-map,.btn-check{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:6px;border:1px solid;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+.btn-map{color:var(–gold);border-color:rgba(201,168,76,.3);background:rgba(201,168,76,.08);}
+.btn-map:hover{background:rgba(201,168,76,.18);}
+.btn-check{color:var(–dim);border-color:var(–border);background:transparent;}
+.btn-check:hover{border-color:rgba(201,168,76,.4);}
+.btn-check.checked{color:var(–gold);border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.1);}
+.transit{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:11.5px;color:#3a3530;font-style:italic;}
+.transit::before{content:’’;width:1px;height:20px;background:var(–border);flex-shrink:0;margin-left:18px;}
+
+/* ESSENTIALS */
+#ess-view{padding:20px 20px 120px;}
+.ess-title{font-size:34px;font-weight:300;margin-bottom:6px;}
+.ess-title em{font-style:italic;color:var(–gold-lt);}
+.ess-subtitle{font-size:12px;color:var(–dim);margin-bottom:24px;}
+.ess-card{background:var(–card);border:1px solid var(–border);border-radius:10px;padding:16px 18px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;}
+.ess-ico{font-size:22px;flex-shrink:0;}
+.ess-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(–gold);font-weight:500;margin-bottom:5px;}
+.ess-body{font-size:13px;color:#928a80;line-height:1.65;}
+.links-title{font-family:‘Cormorant Garamond’,serif;font-size:22px;margin:28px 0 12px;}
+.links-title em{font-style:italic;color:var(–gold-lt);}
+.link-row{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:var(–card);border:1px solid var(–border);border-radius:8px;text-decoration:none;color:var(–cream);font-size:13px;margin-bottom:8px;transition:border-color .2s;}
+.link-row:hover{border-color:rgba(201,168,76,.4);}
+.link-arr{color:var(–gold);font-size:16px;}
+
+/* BOTTOM NAV */
+#bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(13,12,10,0.97);backdrop-filter:blur(14px);border-top:1px solid var(–border);padding:10px 20px 22px;display:flex;justify-content:space-around;z-index:50;}
+.bnav-btn{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 6px;}
+.bnav-dot{width:6px;height:6px;border-radius:50%;background:transparent;transition:background .2s;}
+.bnav-dot.active{background:var(–gold);}
+.bnav-lbl{font-size:10px;letter-spacing:.14em;color:var(–dim);font-weight:500;transition:color .2s;}
+.bnav-lbl.active{color:var(–gold);}
+.bnav-date{font-family:‘Cormorant Garamond’,serif;font-size:12px;color:var(–dim);transition:color .2s;}
+.bnav-date.active{color:var(–cream);}
+.back-btn{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);border-radius:8px;color:var(–gold);padding:10px 24px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:‘DM Sans’,sans-serif;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeUp .35s ease forwards;}
+</style>
+
+</head>
+<body>
+
+<div id="header">
+  <div id="header-top">
+    <div class="serif eyebrow">Mother &amp; Daughter · NYC</div>
+    <div class="serif hero-title">March 6–10, 2026</div>
+  </div>
+  <div id="nav-tabs">
+    <div class="nav-tab active" onclick="switchView('itinerary')">Itinerary</div>
+    <div class="nav-tab" onclick="switchView('essentials')">Essentials</div>
+  </div>
+</div>
+
+<!-- ITINERARY VIEW -->
+
+<div id="itin-view">
+  <div id="day-selector"></div>
+  <div id="day-header"></div>
+  <div id="stops-list"></div>
+</div>
+
+<!-- ESSENTIALS VIEW -->
+
+<div id="ess-view" style="display:none;">
+  <div class="ess-title serif">Good to <em>Know</em></div>
+  <div class="ess-subtitle">Everything you need before you go</div>
+
+  <div class="ess-card"><span class="ess-ico">🚇</span><div><div class="ess-label">Getting Around</div><div class="ess-body">Tap your contactless credit card or get an OMNY card. Single rides $2.90. The A/C/E line at 42nd St &amp; 8th Ave is your closest stop.</div></div></div>
+  <div class="ess-card"><span class="ess-ico">🌡️</span><div><div class="ess-label">What to Pack</div><div class="ess-body">Layers for Fri–Sun (low 40s) — warm coat, hat, gloves. Monday is 70°F so pack something lighter. Comfortable shoes all weekend, non-negotiable.</div></div></div>
+  <div class="ess-card"><span class="ess-ico">🎟️</span><div><div class="ess-label">Book in Advance</div><div class="ess-body">SUMMIT One Vanderbilt and Broadway should be booked before you arrive. Weekend slots fill fast — don't wait until you get there.</div></div></div>
+  <div class="ess-card"><span class="ess-ico">💅</span><div><div class="ess-label">Be+Well Tips</div><div class="ess-body">Bring a big tote bag for samples, wear comfortable shoes, and download the show app to plan sessions. Come a little hungry.</div></div></div>
+  <div class="ess-card"><span class="ess-ico">🍽️</span><div><div class="ess-label">Reservations</div><div class="ess-body">Book Parker &amp; Quinn, Amor Loco, Balthazar, and Boucherie ASAP. Balthazar especially — always packed on Sunday evenings.</div></div></div>
+  <div class="ess-card"><span class="ess-ico">📱</span><div><div class="ess-label">Useful Apps</div><div class="ess-body">Google Maps for navigation, Citymapper for subway routing, OpenTable for last-minute reservations, TodayTix or Telecharge for Broadway tickets.</div></div></div>
+
+  <div class="links-title serif">Quick <em>Links</em></div>
+  <a class="link-row" href="https://summitov.com" target="_blank">SUMMIT One Vanderbilt <span class="link-arr">↗</span></a>
+  <a class="link-row" href="https://www.bewellshownewyork.com" target="_blank">Be+Well Show <span class="link-arr">↗</span></a>
+  <a class="link-row" href="https://tkts.com" target="_blank">TKTS Broadway Tickets <span class="link-arr">↗</span></a>
+  <a class="link-row" href="https://thehighline.org" target="_blank">The High Line <span class="link-arr">↗</span></a>
+  <a class="link-row" href="https://balthazarny.com" target="_blank">Balthazar Reservations <span class="link-arr">↗</span></a>
+  <a class="link-row" href="https://kinokuniya-usa.com" target="_blank">Kinokuniya NYC <span class="link-arr">↗</span></a>
+  <a class="link-row" href="https://ogtstore.com" target="_blank">Olde Good Things <span class="link-arr">↗</span></a>
+</div>
+
+<div id="bottom-nav"></div>
+
+<script>
+const DAYS = [
+  {
+    id:"fri", label:"FRI", date:"Mar 6",
+    title:"Arrive &amp;", titleItalic:"Ease In",
+    badges:[{t:"❄️ Low 40s",c:"bc"},{t:"🚶 Walking",c:"bk"}],
+    stops:[
+      {e:"🏨",time:"1:00 PM",name:"Check In",sub:"220 W 41st St, Midtown",desc:"Drop your bags and get oriented. Right in the heart of Times Square — Penn Station is steps away. If the room isn't ready yet, the hotel can hold your luggage while you head out.",tip:"Ask the front desk for a paper map — still the best Midtown navigation tool when your battery is low.",link:null,transit:"Freshen up — no rush today"},
+      {e:"🚶",time:"2:30 PM",name:"5th Avenue Stroll",sub:"Easy, no-pressure walk",desc:"No agenda, no tickets — just a gentle walk north up 5th Avenue to stretch your legs and let the city sink in. Window shop at your own pace, pop into Saks if the mood strikes.",tip:"St. Patrick's Cathedral at 50th St is free, takes 10 minutes, and is one of the most beautiful interiors in the city.",link:null,transit:"Walk back south — grab a coffee on the way"},
+      {e:"🛋️",time:"4:30 PM",name:"Rest & Refresh",sub:"Back at the hotel",desc:"You've traveled today — take a real break. Charge your phones, freshen up, and arrive at Valerie feeling great rather than rushed. Saturday is a big day.",tip:"This is not wasted time. The best NYC trips are paced well.",link:null,transit:"4 min walk west along 45th St"},
+      {e:"🍸",time:"6:30 PM",name:"Valerie",sub:"Cocktail Bar · 45 W 45th St",desc:"A gorgeous two-level bar — the perfect first real NYC moment. Cocktails are excellent, flatbreads are solid, and the $1 oysters at happy hour are a steal. Open until 2am on Fridays.",tip:"Order the frozen cocktails, share some flatbreads, and just enjoy being in the city.",link:"https://maps.google.com/?q=Valerie+45+W+45th+St+New+York",transit:"2 min walk"},
+      {e:"🌆",time:"Night",name:"Times Square",sub:"Just soak it in",desc:"Touristy and you know it — but Times Square at night on your first evening is genuinely electric. Walk through, take photos, head back to the hotel. Big day tomorrow.",tip:"One block off the square in any direction and the vibe completely changes — the theater district side streets are calm and beautiful at night.",link:null,transit:null}
+    ]
+  },
+  {
+    id:"sat", label:"SAT", date:"Mar 7",
+    title:"Icons, Antiques", titleItalic:"& Broadway",
+    badges:[{t:"❄️ Low 40s",c:"bc"},{t:"🚶 Walking",c:"bk"},{t:"🎭 Broadway",c:"bsh"}],
+    stops:[
+      {e:"🥞",time:"9:30 AM",name:"Parker & Quinn",sub:"Brunch · 64 W 39th St",desc:"A warm, vintage-inspired American restaurant 3 blocks from the hotel. Mac & cheese with bacon, spinach artichoke, and steak frites are all standouts. 4.5 stars from nearly 3,000 reviews.",tip:"Make a reservation the night before — fills up fast on Saturday mornings.",link:"https://maps.google.com/?q=Parker+Quinn+64+W+39th+St+New+York",transit:"10 min walk east to Vanderbilt Ave"},
+      {e:"🏙️",time:"11:00 AM",name:"SUMMIT One Vanderbilt",sub:"Observatory · 45 E 42nd St",desc:"A multi-level immersive art experience with mirrored rooms, glass installations, and sweeping 360° skyline views from 1,401 feet. Mostly indoors — cold weather no issue. Plan 90 minutes.",tip:"Book in advance at summitov.com — weekend slots sell out fast.",link:"https://summitov.com",transit:"15 min walk north on 5th Ave"},
+      {e:"🏛️",time:"1:00 PM",name:"Rockefeller Center",sub:"Landmark · 45 Rockefeller Plaza",desc:"The iconic plaza, the ice rink (still running in March!), and some of the best Art Deco architecture anywhere. The underground concourse keeps you warm.",tip:"Skating here is a classic NYC moment — rink tickets usually available walk-up in March, skate rentals included.",link:"https://maps.google.com/?q=Rockefeller+Center+New+York",transit:"Walk back south toward the hotel"},
+      {e:"🏺",time:"3:00 PM",name:"Olde Good Things",sub:"Architectural Antiques · 333 W 52nd St",desc:"One of the largest architectural salvage stores in the country — just 2 blocks from the hotel. Doorknobs, chandeliers, mantels, stained glass, mirrors, and one-of-a-kind pieces salvaged from NYC buildings.",tip:"If you spot something you love but can't carry, they coordinate delivery — they wait until they have a full truck for your area.",link:"https://ogtstore.com",transit:"5 min walk south to Bryant Park area"},
+      {e:"✒️",time:"4:15 PM",name:"Kinokuniya",sub:"Japanese Stationery · 1073 6th Ave",desc:"A stationery lover's dream — three floors including a massive Japanese stationery section downstairs. Fountain pens, gel pens, Traveler's notebooks, and things you won't find anywhere else in the city.",tip:"Head straight to the stationery floor downstairs. Budget at least 45 minutes.",link:"https://kinokuniya-usa.com",transit:"Back to hotel to freshen up"},
+      {e:"🌮",time:"6:30 PM",name:"Amor Loco",sub:"Dinner · 134 W 46th St",desc:"A lively two-floor Mexican spot with a 4.7 rating. The Ring My Bell cocktail and chorizo mac & cheese balls are highlights. Perfect pre-show energy.",tip:"Make a reservation and mention you're catching a show — they'll keep things moving.",link:"https://maps.google.com/?q=Amor+Loco+134+W+46th+St+New+York",transit:"Walk to theater"},
+      {e:"🎭",time:"8:00 PM",name:"Broadway Show",sub:"Optional — highly recommended",desc:"Steps from the theater district — Saturday night is the move. Great options: Hell's Kitchen (Alicia Keys), The Outsiders (stunning staging), or Suffs (female-led and fun).",tip:"TKTS booth in Times Square sells same-day discounted tickets from ~3pm. Or book at telecharge.com for guaranteed seats.",link:"https://tkts.com",transit:null,optional:true}
+    ]
+  },
+  {
+    id:"sun", label:"SUN", date:"Mar 8",
+    title:"Be+Well,", titleItalic:"Then SoHo",
+    badges:[{t:"❄️ Low 40s",c:"bc"},{t:"🚇 Subway",c:"bs"},{t:"💅 Be+Well",c:"bsh"}],
+    stops:[
+      {e:"☕",time:"9:00 AM",name:"Isla & Co.",sub:"Australian Brunch · 25 W 38th St",desc:"4.8 stars — one of the most loved spots near the hotel. Espresso martini flights, kangaroo skewers, and chicken salt fries are all must-tries. Perfect fuel before the show.",tip:"Arrive by 9am to beat the rush and be at Javits in good time before 10:30.",link:"https://maps.google.com/?q=Isla+Co+25+W+38th+St+New+York",transit:"~15 min walk west along 41st St"},
+      {e:"💅",time:"10:30 AM",name:"Be+Well Show",sub:"Javits Center · 655 W 34th St",desc:"650+ exhibitors — Dyson, ULTA, HydraFacial, Eminence, and hundreds more. Hair & Salon, Spa & Wellness, Nails/Lashes/Brows, and the new TechZone. Plan a couple of hours.",tip:"Wear your most comfortable shoes. Come a little hungry — exhibitor samples are very generous.",link:"https://bewellshownewyork.com",transit:"A/C/E or 1 subway south — ~20 min to SoHo"},
+      {e:"🛍️",time:"12:30 PM",name:"SoHo Shopping",sub:"Prince St, Spring St & Broadway",desc:"One of the best shopping neighborhoods in the city — cast iron buildings, cobblestone streets, and a perfect mix of high-end and indie boutiques. Completely different vibe from 5th Ave.",tip:"McNally Jackson on Prince St is worth popping into — great stationery section and one of the best indie bookstores in NYC.",link:null,transit:"Stroll to dinner — Balthazar is in the heart of SoHo"},
+      {e:"📓",time:"Optional",name:"Goods for the Study",sub:"Stationery · 234 Mulberry St",desc:"McNally Jackson's dedicated stationery spinoff — impeccable curation of notebooks and writing utensils. Worth it if Kinokuniya on Saturday left you wanting more.",tip:"Organized by color rather than brand — a genuinely lovely browsing experience.",link:null,transit:null,optional:true},
+      {e:"🥂",time:"7:00 PM",name:"Balthazar",sub:"Dinner · 80 Spring St",desc:"The most iconic restaurant in SoHo — a stunning Parisian brasserie that's been a NYC institution since 1997. Steak frites, French onion soup, fresh seafood platters. Warm, buzzing, unforgettable.",tip:"Book well in advance — always packed on Sunday evenings.",link:"https://balthazarny.com",transit:null}
+    ]
+  },
+  {
+    id:"mon", label:"MON", date:"Mar 9",
+    title:"High Line", titleItalic:"& Chelsea",
+    weather:true,
+    badges:[{t:"🌤️ 70°F!",c:"bw"},{t:"🚇 Subway",c:"bs"}],
+    stops:[
+      {e:"☕",time:"8:30 AM",name:"Coffee at Bryant Park",sub:"2 blocks south of hotel",desc:"On a 70° March morning, Bryant Park is a perfect way to start the day. Café kiosks, outdoor tables, and a warm city buzz. New Yorkers will be in a genuinely great mood today.",tip:"Take your time. This is the day to soak everything in.",link:null,transit:"Walk to 42nd St & 8th Ave → A/C/E subway to 14th St (~5 min)"},
+      {e:"🌿",time:"10:00 AM",name:"The High Line",sub:"Elevated Park · Enter at 14th St & 10th Ave",desc:"An old elevated railway converted into a stunning 1.5-mile park. On a 70° day this will be extraordinary — locals out, art installations, Hudson River views. Walk north toward Hudson Yards. Take 60–90 minutes.",tip:"Best views between 20th–23rd St. The Spur at 30th St has pop-up shops — don't skip it.",link:"https://thehighline.org",transit:"High Line ends steps from Chelsea Market"},
+      {e:"🧺",time:"11:30 AM",name:"Chelsea Market",sub:"Food Hall · 75 9th Ave",desc:"Inside the original Nabisco factory — 35+ food vendors, boutique shops, and great NYC souvenirs. Warm, fun to wander, genuinely delicious.",tip:"Top picks: Lobster Place (seafood), Friedman's (sit-down lunch), L'Arte del Gelato (dessert). Budget 45–60 min.",link:"https://maps.google.com/?q=Chelsea+Market+75+9th+Ave+New+York",transit:"1 min walk — next door on 9th Ave"},
+      {e:"☕",time:"1:00 PM",name:"Starbucks Reserve Roastery",sub:"Coffee Experience · 61 9th Ave",desc:"Not a regular Starbucks. A multi-level theatrical coffee experience — beans fly through copper tubes, roasting drums spin. Full cocktail bar upstairs.",tip:"The espresso martini flight upstairs is a must. One of the genuinely coolest spots in NYC.",link:"https://maps.google.com/?q=Starbucks+Reserve+61+9th+Ave+New+York",transit:"10 min walk north along Hudson Blvd"},
+      {e:"🛍️",time:"2:00 PM",name:"Hudson Yards",sub:"Shopping · 20 Hudson Yards",desc:"NYC's newest shopping complex — Zara, Banana Republic, & Other Stories, Madewell, Coach and more. The outdoor square has gorgeous views of the Vessel sculpture.",tip:"The Vessel (the giant honeycomb structure) is right outside — great photo op and stretch break.",link:"https://maps.google.com/?q=Hudson+Yards+New+York",transit:"Walk or short subway back to hotel to freshen up"},
+      {e:"📓",time:"Optional",name:"Goods for the Study",sub:"Stationery · 234 Mulberry St, SoHo",desc:"McNally Jackson's dedicated stationery spinoff — impeccable curation of notebooks and writing utensils. A short subway ride from Hudson Yards.",tip:"If you skipped Sunday's SoHo visit, this is the day to make it count.",link:null,transit:null,optional:true},
+      {e:"🥂",time:"7:30 PM",name:"Boucherie",sub:"Last Night · 99 W 48th St",desc:"A stunning French bistro — exposed brick, dim lighting, warm atmosphere. Steak frites and French onion soup are outstanding. The perfect send-off, 2 blocks from the hotel.",tip:"Make a reservation. Ask for a booth if you can.",link:"https://maps.google.com/?q=Boucherie+99+W+48th+St+New+York",transit:null}
+    ]
+  },
+  {
+    id:"tue", label:"TUE", date:"Mar 10",
+    title:"Departure", titleItalic:"Day",
+    badges:[{t:"🚶 Easy Morning",c:"bk"}],
+    stops:[
+      {e:"🏛️",time:"If Time Allows",name:"Moynihan Train Hall",sub:"Right across from the hotel",desc:"The restored Beaux-Arts train hall is one of the most beautiful public spaces in New York — most visitors walk right past it. The soaring glass ceiling is magnificent.",tip:"Grab a great coffee inside for the ride home. The perfect last NYC moment.",link:null,transit:null}
+    ]
+  }
+];
+
+let activeDay = "fri";
+let openStop = null;
+let checked = {};
+
+function switchView(v) {
+  document.getElementById('itin-view').style.display = v === 'itinerary' ? '' : 'none';
+  document.getElementById('ess-view').style.display = v === 'essentials' ? '' : 'none';
+  document.getElementById('bottom-nav').innerHTML = v === 'essentials'
+    ? '<button class="back-btn" onclick="switchView(\'itinerary\')">← Back to Itinerary</button>'
+    : buildBottomNav();
+  document.querySelectorAll('.nav-tab').forEach((t,i) => t.classList.toggle('active', (i===0 && v==='itinerary')||(i===1 && v==='essentials')));
+}
+
+function buildBottomNav() {
+  return DAYS.map(d => `
+    <button class="bnav-btn" onclick="setDay('${d.id}')">
+      <div class="bnav-dot ${d.id===activeDay?'active':''}"></div>
+      <div class="bnav-lbl ${d.id===activeDay?'active':''}">${d.label}</div>
+      <div class="bnav-date ${d.id===activeDay?'active':''}">${d.date}</div>
+    </button>`).join('');
+}
+
+function setDay(id) {
+  activeDay = id;
+  openStop = null;
+  renderDay();
+}
+
+function toggleStop(idx) {
+  openStop = openStop === idx ? null : idx;
+  renderStops();
+}
+
+function toggleCheck(key, e) {
+  e.stopPropagation();
+  checked[key] = !checked[key];
+  renderStops();
+}
+
+function renderDay() {
+  const day = DAYS.find(d => d.id === activeDay);
+
+  // Day selector
+  document.getElementById('day-selector').innerHTML = DAYS.map(d => `
+    <div class="day-btn ${d.id===activeDay?'active':''}" onclick="setDay('${d.id}')">
+      <div class="dlabel">${d.label}</div>
+      <div class="serif ddate">${d.date}</div>
+    </div>`).join('');
+
+  // Day header
+  let html = `
+    <div class="day-title-main serif fade-in">${day.title} <em>${day.titleItalic}</em></div>
+    <div class="badges">
+      ${day.badges.map(b=>`<span class="badge ${b.c}">${b.t}</span>`).join('')}
+    </div>`;
+  if (day.weather) {
+    html += `<div class="weather-box">
+      <span class="wico">🌤️</span>
+      <div>
+        <h3>70°F in March — an NYC gift</h3>
+        <p>Rare and beautiful. Light layers only — leave the heavy coats at the hotel today.</p>
+      </div>
+    </div>`;
+  }
+  document.getElementById('day-header').innerHTML = html;
+
+  // Bottom nav
+  document.getElementById('bottom-nav').innerHTML = buildBottomNav();
+
+  renderStops();
+}
+
+function renderStops() {
+  const day = DAYS.find(d => d.id === activeDay);
+  let html = '';
+
+  day.stops.forEach((s, idx) => {
+    const key = `${activeDay}-${idx}`;
+    const isOpen = openStop === idx;
+    const isDone = !!checked[key];
+    const isOpt = !!s.optional;
+
+    html += `<div class="stop-card${isOpt?' optional':''}${isDone?' done':''}" onclick="toggleStop(${idx})">
+      <div class="stop-head">
+        <div class="stop-ico">${s.e}</div>
+        <div class="stop-meta">
+          <span class="stop-time${isOpt?' opt-time':''}">${s.time}</span>
+          <div class="stop-name serif${isDone?' done-name':''}">${s.name}</div>
+          <div class="stop-sub">${s.sub}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          ${isOpt?'<span class="opt-tag">Optional</span>':''}
+          <div class="stop-arrow" style="transform:${isOpen?'rotate(45deg)':'none'}">+</div>
+        </div>
+      </div>
+      <div class="stop-body${isOpen?' open':''}">
+        <div class="stop-content">
+          <p class="stop-desc">${s.desc}</p>
+          ${s.tip?`<div class="stop-tip"><span class="tip-ico">💡</span><p>${s.tip}</p></div>`:''}
+          <div class="stop-actions">
+            ${s.link?`<a class="btn-map" href="${s.link}" target="_blank" onclick="event.stopPropagation()">↗ Maps</a>`:''}
+            <button class="btn-check${isDone?' checked':''}" onclick="toggleCheck('${key}', event)">${isDone?'✓ Done':'Mark Done'}</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+    if (s.transit) {
+      html += `<div class="transit">${s.transit}</div>`;
+    }
+  });
+
+  document.getElementById('stops-list').innerHTML = html;
+}
+
+// Init
+renderDay();
+</script>
+
+</body>
+</html>
